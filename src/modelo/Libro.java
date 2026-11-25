@@ -2,18 +2,36 @@ package modelo;
 
 public class Libro implements Identificable{
 
+    public static int contadorId = 7;
+
     private int id;
     private String titulo;
     private String autor;
     private int anio;
     private boolean disponible;
 
-    public Libro(int id, String titulo, String autor, int anio, boolean disponible) {
-        this.id = id;
+    public Libro(String titulo, String autor, int anio, boolean disponible) {
+        this.id = contadorId++;
         this.titulo = titulo;
         this.autor = autor;
         this.anio = anio;
         this.disponible = disponible;
+    }
+
+    public Libro(String titulo, String autor, int anio) {
+        this.id = contadorId++;
+        this.titulo = titulo;
+        this.autor = autor;
+        this.anio = anio;
+        this.disponible = true;
+    }
+
+    public Libro(int i, String campo, String campo1, int i1, boolean b) {
+        this.id = i;
+        this.titulo = campo;
+        this.autor = campo1;
+        this.anio = i1;
+        this.disponible = b;
     }
 
 

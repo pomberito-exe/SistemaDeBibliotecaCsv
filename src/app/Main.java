@@ -15,15 +15,14 @@ public class Main {
         RepositorioCsv<Usuario> repositorioUsuarios = new UsuarioRepositorio(Path.of("C:/Juan/personal//SistemaBibliotecaCsv/Datos/usuarios.csv"));
         RepositorioCsv<Prestamo> repositorioPrestamo = new PrestamoRepositorio(Path.of("C:/Juan/personal//SistemaBibliotecaCsv/Datos/prestamos.csv"));
 
+/*
         repositorioLibros.mostrarLista();
         repositorioUsuarios.mostrarLista();
         repositorioPrestamo.mostrarLista();
-
+*/
         while(true){
             Menu.mostrarMenu();
         }
-
-
 
     }
 

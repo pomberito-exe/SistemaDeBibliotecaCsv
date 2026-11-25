@@ -17,11 +17,21 @@ public class UsuarioRepositorio extends RepositorioCsv<Usuario>{
         if(campos.length != 4){
             throw new IllegalArgumentException("Faltan campos para crear el usuario");
         }
-        return Usuario.crear(
-                campos[2],
+        return new Usuario(
                 campos[0],
-                campos[3],
-                campos[1]
-        );
+                campos[1],
+                campos[2],
+                campos[3]
+        ) {
+            @Override
+            public int getMaxPrestamos() {
+                return 0;
+            }
+
+            @Override
+            public int getDiasPrestamo() {
+                return 0;
+            }
+        };
     }
 }

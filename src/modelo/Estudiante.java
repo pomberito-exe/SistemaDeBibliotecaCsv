@@ -5,8 +5,8 @@ public class Estudiante extends Usuario{
     final static int MAX_LIBROS = 3;
     final static int MAX_DIAS = 7;
 
-    public Estudiante(String nombreCompleto, String dni, String añoNacimiento) {
-        super(nombreCompleto, dni, añoNacimiento);
+    public Estudiante(String dni, String tipoUsuario, String nombreCompleto, String email) {
+        super(dni, tipoUsuario, nombreCompleto, email);
     }
 
     @Override

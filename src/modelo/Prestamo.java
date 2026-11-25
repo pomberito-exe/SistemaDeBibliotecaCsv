@@ -9,6 +9,8 @@ public class Prestamo implements Identificable{
         DEVUELTO
     }
 
+    public static int conteoId = 3;
+
     private final int id;
     private final String libroId;
     private final String usuarioId;
@@ -31,6 +33,15 @@ public class Prestamo implements Identificable{
         this.usuarioId = usuarioId;
         this.fechaPrestamo = fechaPrestamo;
     }
+
+    public Prestamo(String libroId, String usuarioId, LocalDate fechaPrestamo){
+        this.id = conteoId++;
+        this.libroId = libroId;
+        this.usuarioId = usuarioId;
+        this.fechaPrestamo = fechaPrestamo;
+    }
+
+
 
 
     public void devolver(LocalDate fechaDevolucion){

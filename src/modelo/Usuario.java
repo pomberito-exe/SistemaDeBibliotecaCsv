@@ -1,45 +1,63 @@
 package modelo;
 
-import java.time.LocalDate;
-
 public abstract class Usuario implements Identificable{
 
-    private String nombreCompleto;
-    private String dni;
-    private String email;
+    public static int conteoId = 4;
 
-    public String getId(){
-        return dni;
-    }
+    private String nombreCompleto;
+    private String id;
+    private String email;
+    private String tipoUsuario;
+
 
     public abstract int getMaxPrestamos();
     public abstract int getDiasPrestamo();
 
-    public Usuario(String nombreCompleto, String dni, String email) {
+    public Usuario(String id, String tipoUsuario, String nombreCompleto, String email) {
         if(nombreCompleto == null || nombreCompleto.isBlank()){
             throw new IllegalArgumentException("Nombre no puede estar vacio");
         }
-        if(dni == null || dni.isBlank()){
+        if(id == null || id.isBlank()){
             throw new IllegalArgumentException("DNI no puede estar vacio");
         }
         if(email.isBlank()){
             throw new IllegalArgumentException("Email no puede estar vacio");
         }
+        this.id = id;
+        this.tipoUsuario = tipoUsuario;
         this.nombreCompleto = nombreCompleto;
-        this.dni = dni;
+        this.email = email;
+    }
+
+    public Usuario(String id, String nombreCompleto, String email) {
+        if(nombreCompleto == null || nombreCompleto.isBlank()){
+            throw new IllegalArgumentException("Nombre no puede estar vacio");
+        }
+        if(id == null || id.isBlank()){
+            throw new IllegalArgumentException("DNI no puede estar vacio");
+        }
+        if(email.isBlank()){
+            throw new IllegalArgumentException("Email no puede estar vacio");
+        }
+        this.id = id;
+        this.nombreCompleto = nombreCompleto;
         this.email = email;
     }
 
 
-    public static Usuario crear(String nombreCompleto, String dni, String email, String tipoUsuario){
+
+    public static Usuario crear(String tipoUsuario, String nombreCompleto, String email){
         if(tipoUsuario == null){
             throw new IllegalArgumentException("Se debe indicar el tipo de usuario");
         }
+        String id = String.valueOf(conteoId);
         switch (tipoUsuario.toUpperCase().trim()){
             case "ESTUDIANTE":
-                return new Estudiante(nombreCompleto, dni, email);
+                conteoId++;
+                return new Estudiante(id, tipoUsuario, nombreCompleto, email);
             case "DOCENTE":
-                return new Docente(nombreCompleto, dni, email);
+                conteoId++;
+                return new Docente(id, tipoUsuario, nombreCompleto, email);
             default:
                 throw new IllegalArgumentException("Tipo de usuario inválido " + tipoUsuario);
         }
@@ -57,15 +75,17 @@ public abstract class Usuario implements Identificable{
         return nombreCompleto;
     }
 
-    public String getDni() {
-        return dni;
+    public String getId() {
+        return id;
     }
 
     @Override
     public String toString() {
         return "Usuario{" +
                 "nombreCompleto='" + nombreCompleto + '\'' +
-                ", dni='" + dni + '\'' +
+                ", id='" + id + '\'' +
+                ", email='" + email + '\'' +
+                ", tipoUsuario='" + tipoUsuario + '\'' +
                 '}';
     }
 }
