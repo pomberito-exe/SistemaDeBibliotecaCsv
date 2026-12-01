@@ -18,7 +18,7 @@ public class Menu {
     private static final int CANT_MENU_1 = 3;
     private static final int CANT_MENU_LIBROS = 3;
     private static final int CANT_MENU_USUARIOS = 2;
-    private static final int CANT_MENU_PRESTAMOS = 3;
+    private static final int CANT_MENU_PRESTAMOS = 5;
     private static final String DIVISOR = "-";
     private static final int REPETICIONES = 20;
 
@@ -143,7 +143,8 @@ public class Menu {
         imprimirLineaDivisoria(DIVISOR, REPETICIONES);
         int usuarioId = solicitarInt(1, Biblioteca.getCapacidadMaximaUsuarios(), "Ingrese el id del usuario: ");
         imprimirLineaDivisoria(DIVISOR, REPETICIONES);
-        LocalDate fechaPrestamo =
+        LocalDate fechaPrestamo = solicitarFecha(LocalDate.of(2000, 1, 1), LocalDate.of(2030, 1, 1));
+        return new Prestamo(String.valueOf(libroId), String.valueOf(usuarioId), fechaPrestamo);
 
     }
 
