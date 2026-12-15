@@ -1,5 +1,7 @@
 package vista;
 
+import excepciones.ElementoNoEncontradoException;
+import excepciones.PrestamoInvalidoException;
 import modelo.Docente;
 import modelo.Libro;
 import modelo.Prestamo;
@@ -102,7 +104,11 @@ public class Menu {
                     case 1:
                         imprimirLineaDivisoria(DIVISOR, REPETICIONES);
                         System.out.println("Listando prestamos...");
-                        biblioteca.cargarElemento(solcitarPrestamo());
+                        try {
+                            biblioteca.cargarElemento(solcitarPrestamo());
+                        }catch(PrestamoInvalidoException | ElementoNoEncontradoException e){
+                            System.out.println("No se pudo registrar el prestamo: " + e.getMessage());
+                        }
                         break;
                     case 2:
                         System.out.println("Listando prestamos...");
@@ -160,7 +166,7 @@ public class Menu {
 
             try {
                 LocalDate fecha = LocalDate.of(anio, mes, dia);
-                if (!fecha.isBefore(fechaMinima) && !fecha.isAfter(fechaMaxima)) {
+                if ((fecha.isAfter(fechaMinima) || fecha.equals(fechaMinima)) && (fecha.isBefore(fechaMaxima) || fecha.equals(fechaMaxima))) {
                     return fecha;
                 }
                 System.out.println("La fecha debe estar entre " + fechaMinima + " y " + fechaMaxima);
