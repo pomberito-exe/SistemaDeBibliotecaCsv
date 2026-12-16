@@ -8,7 +8,7 @@ public abstract class Usuario implements Identificable{
     private String id;
     private String email;
     private String tipoUsuario;
-
+    private int cantidadLibrosAlquilados;
 
     public abstract int getMaxPrestamos();
     public abstract int getDiasPrestamo();
@@ -44,7 +44,17 @@ public abstract class Usuario implements Identificable{
         this.email = email;
     }
 
+     public boolean puedeAlquilar(){
+       if(cantidadLibrosAlquilados >= getMaxPrestamos()){
+           return false;
+       }
+       return true;
+     }
 
+
+    public int incrementarCantidadLibrosAlquilados() {
+        return cantidadLibrosAlquilados++;
+    }
 
     public static Usuario crear(String tipoUsuario, String nombreCompleto, String email){
         if(tipoUsuario == null){

@@ -2,7 +2,6 @@ package vista;
 
 import excepciones.ElementoNoEncontradoException;
 import excepciones.PrestamoInvalidoException;
-import modelo.Docente;
 import modelo.Libro;
 import modelo.Prestamo;
 import modelo.Usuario;
@@ -22,7 +21,7 @@ public class Menu {
     private static final int CANT_MENU_USUARIOS = 2;
     private static final int CANT_MENU_PRESTAMOS = 5;
     private static final String DIVISOR = "-";
-    private static final int REPETICIONES = 20;
+    private static final int REPETICIONES = 50;
 
     public static void mostrarMenu(){
         System.out.println("MENU");
@@ -73,7 +72,7 @@ public class Menu {
                 switch (opcionMenu2){
                     case 1:
                         System.out.println("Creando libro...");
-                        biblioteca.cargarElemento(solicitarLibro());
+                        biblioteca.guardarElemento(solicitarLibro());
                         break;
                     case 2:
                         System.out.println("Listando libros...");
@@ -89,7 +88,7 @@ public class Menu {
                 switch (opcionMenu2) {
                     case 1:
                         System.out.println("Registrando usuario...");
-                        biblioteca.cargarElemento(solicitarUsuario());
+                        biblioteca.guardarElemento(solicitarUsuario());
                         break;
 
                     case 2:
@@ -102,12 +101,18 @@ public class Menu {
                 switch (opcionMenu2) {
 
                     case 1:
+                        System.out.println("REGISTRAR PRESTAMO");
                         imprimirLineaDivisoria(DIVISOR, REPETICIONES);
-                        System.out.println("Listando prestamos...");
                         try {
-                            biblioteca.cargarElemento(solcitarPrestamo());
+                            Object elemento = biblioteca.guardarElemento(solcitarPrestamo());
+                            imprimirLineaDivisoria(DIVISOR, REPETICIONES);
+                            System.out.println("PRESTAMO REALIZADO CON EXITO");
+                            System.out.println(elemento);
+                            imprimirLineaDivisoria(DIVISOR, REPETICIONES);
                         }catch(PrestamoInvalidoException | ElementoNoEncontradoException e){
+                            imprimirLineaDivisoria(DIVISOR, REPETICIONES);
                             System.out.println("No se pudo registrar el prestamo: " + e.getMessage());
+                            imprimirLineaDivisoria(DIVISOR, REPETICIONES);
                         }
                         break;
                     case 2:
@@ -122,7 +127,6 @@ public class Menu {
                         System.out.println("Listando prestamos...");
                         biblioteca.mostrarListado(menu2Elegido);
                         break;
-
                     case 5:
                         System.out.println("Listando prestamos...");
                         biblioteca.mostrarListado(menu2Elegido);
@@ -151,7 +155,6 @@ public class Menu {
         imprimirLineaDivisoria(DIVISOR, REPETICIONES);
         LocalDate fechaPrestamo = solicitarFecha(LocalDate.of(2000, 1, 1), LocalDate.of(2030, 1, 1));
         return new Prestamo(String.valueOf(libroId), String.valueOf(usuarioId), fechaPrestamo);
-
     }
 
     private static void imprimirLineaDivisoria(String divisor, int repeticiones) {

@@ -31,6 +31,11 @@ public abstract class RepositorioCsv <T extends Identificable> implements Reposi
 
     @Override
     public T buscarPorId(int id) {
+        for(T elemento : elementos) {
+            if(elemento.getId().equals(String.valueOf(id))) {
+                return elemento;
+            }
+        }
         return null;
     }
 

@@ -11,7 +11,6 @@ import persistencia.RepositorioCsv;
 import persistencia.UsuarioRepositorio;
 
 import java.nio.file.Path;
-import java.util.ArrayList;
 
 public class Biblioteca {
 
@@ -60,26 +59,26 @@ public class Biblioteca {
             default:
                 throw new IllegalArgumentException("No se encuentra el listado solicitado: " + repoAMostrar);
         }
-
     }
 
-    public void cargarElemento(Object elemento){
+    public Object guardarElemento(Object elemento) throws PrestamoInvalidoException{
         if(elemento == null){
             throw new IllegalArgumentException("El elemento a guardar no puede estar vacío");
         }
         if(elemento instanceof Libro){
+
             repositorioLibro.guardar((Libro)elemento);
         } else if (elemento instanceof Usuario) {
             repositorioUsuario.guardar((Usuario)elemento);
         } else if (elemento instanceof Prestamo){
             if (validarPrestamo((Prestamo) elemento)) {
+                System.out.println();
                 repositorioPrestamo.guardar((Prestamo) elemento);
             }
         } else {
             throw new IllegalArgumentException("Elemento inválido: " + elemento.getClass());
         }
-
-
+        return elemento;
     }
 
     /**
@@ -95,25 +94,34 @@ public class Biblioteca {
      */
     private boolean validarPrestamo(Prestamo prestamo) throws ElementoNoEncontradoException {
         //Validacion libro: id existente,
-           if(!buscarElemento(prestamo.getLibroId()).isDisponible()){
-               throw new PrestamoInvalidoException("El libro con id: " + prestamo.getLibroId() + " no esta disponible");
-           }
-           return true;
+        Libro libro = repositorioLibro.buscarPorId(Integer.parseInt(prestamo.getLibroId()));
+        if(libro == null){
+            throw new ElementoNoEncontradoException("No existe un libro con id: " + prestamo.getLibroId());
+        }
+        if(!esLibroAlquilado(libro)){
+            throw new PrestamoInvalidoException("El libro con id " + prestamo.getLibroId() + " no esta disponible");
+        }
+        libro.setDisponible(false);
+
+        Usuario usuario = (Usuario) repositorioUsuario.buscarPorId(Integer.parseInt(prestamo.getUsuarioId()));
+        if(usuario == null){
+            throw new ElementoNoEncontradoException("No existe un usuario con id: " + prestamo.getUsuarioId());
+        }
+        if(!usuario.puedeAlquilar()){
+           throw new PrestamoInvalidoException("El usuario ha llegado al límite de prestamos");
+        }
+        return true;
     }
 
-    private Libro buscarElemento(String id) throws ElementoNoEncontradoException {
-        Libro libro = repositorioLibro.buscarPorId(Integer.parseInt(id));
-        if(libro == null){
-            throw new ElementoNoEncontradoException("No existe un libro con id: " + id);
-        }
-        return libro;
+    private boolean esLibroAlquilado(Libro libro) throws ElementoNoEncontradoException {
+        return libro.isDisponible();
     }
+
+
 
     public void mostrarLibrosDisponibles(){
-
         for(Libro libro : repositorioLibro.obtenerLibrosDisponibles()){
             System.out.println(libro);
         }
     }
-
 }
