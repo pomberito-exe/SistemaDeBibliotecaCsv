@@ -61,6 +61,20 @@ public class Biblioteca {
         }
     }
 
+    /**
+     * Guarda una entidad en su repositorio.
+     * <p>
+     * Si es un {@link Prestamo}, antes de guardarlo lo valida con
+     * {@link #validarPrestamo(Prestamo)}. Si el préstamo no es válido, no se guarda.
+     *
+     * @param elemento el {@link Libro}, {@link Usuario} o {@link Prestamo} a guardar
+     * @return el mismo elemento que se guardó
+     * @throws IllegalArgumentException si {@code elemento} es {@code null}
+     *         o no es un libro, un usuario ni un préstamo
+     * @throws ElementoNoEncontradoException si el préstamo tiene un libro o un usuario que no existe
+     * @throws PrestamoInvalidoException si el libro no está disponible
+     *         o el usuario llegó a su límite de préstamos
+     */
     public Object guardarElemento(Object elemento) throws PrestamoInvalidoException{
         if(elemento == null){
             throw new IllegalArgumentException("El elemento a guardar no puede estar vacío");
@@ -72,7 +86,6 @@ public class Biblioteca {
             repositorioUsuario.guardar((Usuario)elemento);
         } else if (elemento instanceof Prestamo){
             if (validarPrestamo((Prestamo) elemento)) {
-                System.out.println();
                 repositorioPrestamo.guardar((Prestamo) elemento);
             }
         } else {
@@ -82,27 +95,33 @@ public class Biblioteca {
     }
 
     /**
-     * Valida que el prestamo tenga relacion con entidades existentes.
+     * Revisa que un préstamo se pueda hacer y, si se puede, lo aplica:
+     * marca el libro como no disponible y le suma un préstamo al usuario.
+     * <p>
+     * Revisa, en este orden, que:
+     * <ol>
+     *     <li>el libro exista;</li>
+     *     <li>el libro esté disponible;</li>
+     *     <li>el usuario exista;</li>
+     *     <li>el usuario no haya llegado a su límite de préstamos.</li>
+     * </ol>
+     * Los cambios se hacen recién cuando pasaron todas las validaciones:
+     * si alguna falla, no se modifica nada.
      *
-     * Evita que el {@link Prestamo} se cree con entidades que no esten registradas en la {@link Biblioteca}
-     * @param prestamo prestamo a validar
-     * @return {@code true} si el {@link Prestamo#getLibroId() id del libro} existe en {@link Biblioteca#repositorioLibro}
-     *         y el libro esta disponible. Si alguna validacion falla, lanza una excepcion
-     *         en lugar de devolver {@code false}.
-     * @throws ElementoNoEncontradoException si el libro no esta registrado
-     * @throws PrestamoInvalidoException si el libro no esta disponible
+     * @param prestamo el préstamo a validar
+     * @return siempre {@code true}; si algo falla, lanza una excepción en lugar de devolver {@code false}
+     * @throws ElementoNoEncontradoException si no existe el libro o el usuario del préstamo
+     * @throws PrestamoInvalidoException si el libro no está disponible
+     *         o el usuario llegó a su límite de préstamos
      */
     private boolean validarPrestamo(Prestamo prestamo) throws ElementoNoEncontradoException {
-        //Validacion libro: id existente,
         Libro libro = repositorioLibro.buscarPorId(Integer.parseInt(prestamo.getLibroId()));
         if(libro == null){
             throw new ElementoNoEncontradoException("No existe un libro con id: " + prestamo.getLibroId());
         }
-        if(!esLibroAlquilado(libro)){
+        if(!estaDisponible(libro)){
             throw new PrestamoInvalidoException("El libro con id " + prestamo.getLibroId() + " no esta disponible");
         }
-        libro.setDisponible(false);
-
         Usuario usuario = (Usuario) repositorioUsuario.buscarPorId(Integer.parseInt(prestamo.getUsuarioId()));
         if(usuario == null){
             throw new ElementoNoEncontradoException("No existe un usuario con id: " + prestamo.getUsuarioId());
@@ -110,10 +129,18 @@ public class Biblioteca {
         if(!usuario.puedeAlquilar()){
            throw new PrestamoInvalidoException("El usuario ha llegado al límite de prestamos");
         }
+        libro.setDisponible(false);
+        usuario.incrementarCantidadLibrosAlquilados();
         return true;
     }
 
-    private boolean esLibroAlquilado(Libro libro) throws ElementoNoEncontradoException {
+    /**
+     * Consulta si un libro esta disponible para alquilar. No requiere que el libro exista en {@link #repositorioLibro}
+     * @param libro libro consultado
+     * @return {@code true} si el libro esta disponible; {@code false} si el libro ya esta prestado
+     * @throws NullPointerException si {@code libro} es {@code null}
+     */
+    private boolean estaDisponible(Libro libro) {
         return libro.isDisponible();
     }
 
