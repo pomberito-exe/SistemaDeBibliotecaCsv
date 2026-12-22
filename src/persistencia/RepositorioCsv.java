@@ -1,5 +1,6 @@
 package persistencia;
 
+import excepciones.ElementoNoEncontradoException;
 import excepciones.PersistenciaException;
 import modelo.Identificable;
 
@@ -30,23 +31,27 @@ public abstract class RepositorioCsv <T extends Identificable> implements Reposi
     }
 
     @Override
-    public T buscarPorId(int id) {
+    public T buscarPorId(int id) throws ElementoNoEncontradoException{
         for(T elemento : elementos) {
             if(elemento.getId().equals(String.valueOf(id))) {
                 return elemento;
             }
         }
-        return null;
+        throw new ElementoNoEncontradoException("No existe un elemento con id: " + id);
     }
 
     @Override
-    public void guardar(T elemento) {
+    public void guardar(T elemento) throws IllegalArgumentException{
+       if(elemento == null){
+           throw new IllegalArgumentException("El elemento que se quiere almacenar es invalido");
+       }
         elementos.add(elemento);
     }
 
     @Override
-    public void eliminar(int id) {
-
+    public void eliminar(int id) throws ElementoNoEncontradoException{
+        T elemento = buscarPorId(id);
+        elementos.remove(elemento);
     }
 
     @Override
