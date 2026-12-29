@@ -98,4 +98,14 @@ public class Prestamo implements Identificable{
     public Estado getEstado(){
         return fechaDevolucion == null ? Estado.ACTIVO : Estado.DEVUELTO;
     }
+
+    @Override
+    public boolean equals(Object object){
+        if(this == object) return true;
+        if(!(object instanceof Prestamo)){
+            return false;
+        }
+        Prestamo otro = (Prestamo) object;
+        return otro.getId() == this.getId();
+    }
 }

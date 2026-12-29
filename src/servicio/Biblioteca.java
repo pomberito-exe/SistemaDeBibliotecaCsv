@@ -143,9 +143,7 @@ public class Biblioteca {
     private boolean estaDisponible(Libro libro) {
         return libro.isDisponible();
     }
-
-
-
+    
     public void mostrarLibrosDisponibles(){
         for(Libro libro : repositorioLibro.obtenerLibrosDisponibles()){
             System.out.println(libro);

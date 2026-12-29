@@ -69,4 +69,14 @@ public class Libro implements Identificable{
                 ", disponible=" + disponible +
                 '}';
     }
+
+    @Override
+    public boolean equals(Object object){
+        if(this == object) return true;
+        if(!(object instanceof Libro)){
+            return false;
+        }
+        Libro otro = (Libro) object;
+        return otro.getId() == this.getId();
+    }
 }

@@ -98,4 +98,15 @@ public abstract class Usuario implements Identificable{
                 ", tipoUsuario='" + tipoUsuario + '\'' +
                 '}';
     }
+
+    @Override
+    public boolean equals(Object object){
+        if(this == object) return true;
+        if(!(object instanceof Usuario)){
+            return false;
+        }
+        Usuario otro = (Usuario) object;
+        return otro.getId().equals(this.getId());
+    }
+
 }
